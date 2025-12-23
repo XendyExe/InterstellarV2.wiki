@@ -2,14 +2,58 @@
 The `interstellar.json` found in your root folder is the core of any Interstellar resource pack.
 Remember that all paths in Interstellar are relative, use `~/` to return to root.
 
-## Example `interstellar.json` (Strawberry Jam's)
+## Required elements:
+These keys are required for the JSON to work:
+### `name`
+This is the name of your mod
 ```
 {
-    "name": "Strawberry Jam",
-    "id": "interstellar.internal",
-    "creator": "Xendy, SJ Collab Team, DMR Team",
-    "icon": "icon.jpg",
-    "description": "A variety of modded Celeste backgrounds and textures. See https://gamebanana.com/mods/424541. Also contains Darkmoon Ruins, see https://gamebanana.com/mods/393245",
+    "name": "Your Mod Name"
+}
+```
+### `id`
+This is the id of your mod, ids should be in all lowercase english letters, and can include numbers.
+```
+{
+    "id": "author.modname"
+}
+```
+### `creator`
+The author of the mod
+```
+{
+    "creator": "Xendy"
+}
+```
+### `description`
+A description of your mod
+```
+{
+    "description": "This is a very cool mod that adds strawberries."
+}
+```
+### `texture_pack`
+This is not strictly required, but if your mod is a vanilla texture pack and you want an `interstellar.json` to make the mod have an entry in the mod manager you must set this to `true`
+```
+{
+    "texture_pack": true
+}
+```
+## Optional elements:
+While none of these are required, you likely want them as these are the main ones that add features to your resource pack.
+### `icon`
+> Default: interstellar logo
+
+Icons are recommended to be square pngs.
+```
+{
+    "icon": "./path/to/your/icon"
+}
+```
+### `zones`
+Link zone jsons to zones. Zone names should be the full name of the zones.
+```
+{
     "zones": {
         "The Nest": "./Lobby/zone.json",
 
@@ -26,7 +70,15 @@ Remember that all paths in Interstellar are relative, use `~/` to return to root
 
         "Super Special Event Zone": "./WorldAbyss/zone.json",
         "Combat Simulator": "./ExpertHeartside/combatsim.json"
-    },
+    }
+}
+```
+> Example from the Strawberry Jam resource pack
+
+### `audio`
+Specify different audio to use for drednot.
+```
+{
     "audio": {
         "comms_blip.webm": "./sfx/comms.webm",
         "hit.webm": "./sfx/hit.webm",
@@ -38,33 +90,37 @@ Remember that all paths in Interstellar are relative, use `~/` to return to root
         "build_tile.webm": "./sfx/fastbreak.webm",
         "build_machine.webm": "./sfx/longwrench.webm",
         "no_ammo.webm": "./sfx/failFire.webm"
-    },
-    "menu": ["Raven", "Falcon"],
-    "font": "Lexend-VariableFont_wght.ttf"
+    }
 }
 ```
-## Required elements:
-These keys are required for the JSON to work:
-### [String] `name`: The name of your mod
-### [String] `id`: The ID of your mod.
-- It's recommended to do `yourname.modname` format. Ids cannot start with `interstellar.` since this is reserved for internal mods.
-### [String] `creator`: Who made this mod
-### [String] `description`: Description of the mod
-### [Boolean] `texture_pack`: Is this mod a vanilla texture pack
-- While not truely required, if your mod is a vanilla texture pack and you want an `interstellar.json` to make the mod have an entry in the mod manager you must set this to `true`
-## Optional elements:
-None of these are required
-### [Map] `zones`: Pointers to zone jsons in the format of `"zone name": "path to json"`
-See Zones.json schema for information on that.
-### [Map] `audio`: Modded audio
+> Example from Strawberry Jam resource pack
 
-### [Array] `menu`: What zones to display in the menu
-- Example: `["zone in new us", "zone in old us"]`
-- Use full names of the zones when writing this, like `The Nest` or `Falcon`
-### [String] `font`: Path to a custom font
-### [String] `icon`: Path to an icon for this mod
-Icons are recommended to be square pngs.
-### [String] `scripting`: The scripting type of this mod
-Currently, we only support `commonjs` scripting.
-### [String] `entrypoint`: Entrypoint of scripting mod
-This file should have a default export of a class extending `InterstellarScriptingMod`
+### `menu`
+The indexes of this array specifies which server is what background
+```
+{
+    "menu": ["Raven", "Falcon"]
+}
+```
+### `font`
+Path to a custom font. This should support .ttf and .woff
+```
+{
+    "font": "./Lexend-VariableFont_wght.ttf"
+}
+```
+### `scripting`
+What type of scripting is this. Supported scripting methods include:
+- `commonjs`: CommonJS style imports and exports using `require()` and `exports`
+```
+{
+    "scripting": "commonjs"
+}
+```
+### `entrypoint`
+Entrypoint of the scripting mod. This should be a file that has a default export of a class extending `InterstellarScriptingMod`
+```
+{
+    "entrypoint": "./dist/index.js"
+}
+```
