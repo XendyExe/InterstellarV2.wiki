@@ -97,7 +97,7 @@ The x position of this sprite. The top left of the screen is (0, 0)
 }
 ```
 ### `y`
-The y position of this sprite. Positive Y is down.
+The y position of this sprite. Positive Y is up.
 ```
 {
     "y": 0
