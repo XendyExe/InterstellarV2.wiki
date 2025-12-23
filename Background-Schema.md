@@ -196,6 +196,7 @@ This is for loading a animated sprite with just frames. Specify a list of paths 
 ```
 ### `spritesheet`
 This is for loading a animated sprite using spritesheets. See [pixijs's documentation](https://pixijs.com/7.x/guides/components/sprite-sheets) on how to create these. Spritesheets consists of three parts: `image` (path to the spritesheet), `json` (path to the spritesheet data), `animation_name` (name of the animation you gave in the json)
+```
 {
     "spritesheet": {
         "image": "./EHSBlackHole.png",
@@ -203,6 +204,7 @@ This is for loading a animated sprite using spritesheets. See [pixijs's document
         "animation_name": "EHSBlackHole"
     }
 }
+```
 ### `fps`
 What fps to play your animation at
 ```
