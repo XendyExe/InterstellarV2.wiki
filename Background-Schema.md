@@ -154,7 +154,7 @@ How many pixels to move vertically every time a movement tick is called
 The horizontal amount to bob
 ```
 {
-    "boby": 10
+    "bobx": 10
 }
 ```
 ### `boby`
@@ -175,7 +175,7 @@ How long between bobs. Bobs are calculated using `Math.sin(time * TWOPI * bobt +
 Offset of the bob. Bobs are calculated using `Math.sin(time * TWOPI * bobt + bobo);` where time is in seconds
 ```
 {
-    "bobt": 2.4
+    "bobo": 2.4
 }
 ```
 # Animated Sprites
