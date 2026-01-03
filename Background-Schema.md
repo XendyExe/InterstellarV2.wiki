@@ -110,6 +110,7 @@ Is this sprite tiling? Available options:
 | `x`  | Tiles horizontally                |
 | `y`  | Tiles vertically                  |
 | `xy` | Tiles horizontally and vertically |
+
 Currently, tiling animated sprites are not supported.
 ```
 {
