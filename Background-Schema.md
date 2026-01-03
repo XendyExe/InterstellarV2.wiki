@@ -110,20 +110,21 @@ Is this sprite tiling? Available options:
 | `x`  | Tiles horizontally                |
 | `y`  | Tiles vertically                  |
 | `xy` | Tiles horizontally and vertically |
+Currently, tiling animated sprites are not supported.
 ```
 {
     "tile": "x"
 }
 ```
 ### `px`
-Horizontal parallax multiplier. Parallax is currently not supported.
+Horizontal parallax multiplier. Parallax is calculated by `player_position * px`. 1 world tile is 8 units of `player_position`.
 ```
 {
     "px": 0.05
 }
 ```
 ### `py`
-Vertical parallax multiplier. Parallax is currently not supported.
+Vertical parallax multiplier. Parallax is calculated by `player_position * px`. 1 world tile is 8 units of `player_position`.
 ```
 {
     "py": 0.05
@@ -151,14 +152,14 @@ How many pixels to move vertically every time a movement tick is called
 }
 ```
 ### `bobx`
-The horizontal amount to bob
+The horizontal amount to bob (moving smoothly up and down, in a sine wave)
 ```
 {
     "bobx": 10
 }
 ```
 ### `boby`
-The vertical amount to bob
+The vertical amount to bob (moving smoothly up and down, in a sine wave)
 ```
 {
     "boby": 10
@@ -212,4 +213,3 @@ What fps to play your animation at
     "fps": 8
 }
 ```
-}
