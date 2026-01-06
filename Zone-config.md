@@ -64,7 +64,9 @@ Should we fade between subzone transitions or use the glitch effect to transitio
 }
 ```
 ### `music`
-The path to the music file that should play in this zone. Music will be looped. Note that mp3s do not seamlessly loop.
+The path to the music file that should play in this zone. Music will be seamlessly looped.
+- Music is recommended to be 48000 hz
+- Mp3s do not seamlessly loop due to the format of the file.
 ```
 {
     "music": "path/to/music.ogg"
@@ -144,7 +146,9 @@ The color of the zone, displayed on gates and the top left of the screen. Colors
 }
 ```
 ### `music`
-The path to the music file that should play in this zone. Music will be looped. Note that mp3s do not seamlessly loop.
+The path to the music file that should play in this zone. Music will be looped.
+- Music is recommended to be 48000 hz
+- Mp3s do not seamlessly loop due to the format of the file.
 ```
 {
     "music": "path/to/music.ogg"
